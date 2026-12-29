@@ -1,0 +1,44 @@
+name: Täna oluline — päevaväljaanne
+
+on:
+  schedule:
+    # 17:00 UTC = 20:00 suveajal (EEST), 18:00 UTC = 20:00 talveajal (EET)
+    - cron: "0 17,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Laadi repositoorium
+        uses: actions/checkout@v4
+
+      - name: Seadista Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Paigalda sõltuvused
+        run: npm install
+
+      - name: Genereeri päevaväljaanne
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3-flash-preview
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            npm run generate:scheduled
+          else
+            npm run generate
+          fi
+
+      - name: Salvesta värske JSON repositooriumi
+        run: |
+          git config user.name "Täna oluline Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Väljaanne: $(TZ=Europe/Tallinn date +%Y-%m-%d)"
+          git push

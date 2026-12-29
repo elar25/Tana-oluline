@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Täna oluline</title>
+  <meta name="description" content="Igapäevane kell 20.00 ilmuv ülevaade: investeerimine, AI-valdkond, olulisimad ülduudised ja huvitavamad arengud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-muted: #f3efe7;
+      --ink: #1a1917;
+      --ink-secondary: #4a4741;
+      --ink-muted: #767168;
+      --rule: #ddd7cc;
+      --rule-strong: #1a1917;
+      --accent: #1e4656;
+      --accent-soft: #eaf0f2;
+      --warn: #7d3c2e;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Ülariba ja päis (ajalehe masthead) */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+
+    .archive-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .archive-control label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .archive-select {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 28px 0 22px;
+      border-bottom: 3px double var(--rule-strong);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .masthead-sub {
+      margin: 10px 0 0;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-date {
+      margin-top: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+    }
+
+    /* Sektsioonide navigeerimine */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 32px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0;
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 13px 14px 11px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .nav-btn.nav-all {
+      margin-left: auto;
+      font-weight: 400;
+    }
+
+    /* Sektsioonide ülesehitus */
+    .edition-section {
+      margin-bottom: 56px;
+    }
+
+    .edition-section + .edition-section {
+      padding-top: 40px;
+      border-top: 2px solid var(--rule-strong);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .market-mood {
+      display: inline-block;
+      margin: 2px 0 12px;
+      padding: 5px 11px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent);
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 78ch;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    /* Piirkondlikud plokid */
+    .region-group {
+      margin-bottom: 30px;
+    }
+
+    .region-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .news-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .news-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card-compact {
+      padding: 16px 18px;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .news-source {
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .news-source:hover {
+      text-decoration: underline;
+    }
+
+    .score-pill {
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .score-pill.high {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .news-headline {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .news-headline a {
+      text-decoration: none;
+    }
+
+    .news-headline a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .news-summary {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .news-impact {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .impact-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Soovitused */
+    .subblock {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .subblock-header {
+      margin-bottom: 18px;
+    }
+
+    .subblock-title {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .subblock-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rec-region {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .rec-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.28;
+    }
+
+    .rec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .rec-tag {
+      background: var(--surface-muted);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .rec-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .rec-risks {
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .rec-risks strong {
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .rec-refs {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Pikaajalised tegurid ja järgmise aasta tendentsid */
+    .notes-board {
+      background: var(--surface-muted);
+      border: 1px solid var(--rule);
+      padding: 22px 24px;
+    }
+
+    .notes-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .notes-col-title {
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    .note-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .note-item-title {
+      margin: 0 0 3px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .note-item-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* Oleku- ja veateated */
+    .state-box {
+      margin: 48px auto;
+      max-width: 580px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .state-box h2 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .state-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Jalus */
+    .footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    /* Kohanduv paigutus */
+    @media (max-width: 900px) {
+      .news-grid,
+      .rec-grid,
+      .notes-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .news-grid.cols-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-board {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 0 14px 48px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .masthead {
+        padding: 20px 0 16px;
+      }
+
+      .nav-btn {
+        padding: 11px 10px 9px;
+        font-size: 12.5px;
+      }
+
+      .news-card {
+        padding: 15px 16px;
+      }
+    }
+
+    @media print {
+      .nav-wrap,
+      .archive-control {
+        display: none;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .news-card,
+      .rec-card,
+      .notes-board {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="topbar-meta">
+        <span>Päevaväljaanne kell 20.00</span>
+        <span id="meta-updated"></span>
+      </div>
+      <div class="archive-control">
+        <label for="archive-select">Väljaanne</label>
+        <select id="archive-select" class="archive-select" aria-label="Vali väljaande kuupäev">
+          <option value="latest">Viimane väljaanne</option>
+        </select>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1>Täna oluline</h1>
+      <p class="masthead-sub">Investeerimine, tehisintellekt, maailmapilt ja tähelepanuväärsed arengud</p>
+      <div id="masthead-date" class="masthead-date">Laen väljaannet...</div>
+    </header>
+
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Väljaande jaotised">
+        <button class="nav-btn active" data-tab="markets" type="button">1. Investeerimine</button>
+        <button class="nav-btn" data-tab="ai" type="button">2. AI-valdkond</button>
+        <button class="nav-btn" data-tab="general" type="button">3. Olulisimad üldiselt</button>
+        <button class="nav-btn" data-tab="extraordinary" type="button">4. Huvitavamad</button>
+        <button class="nav-btn nav-all" data-tab="all" type="button">Kogu väljaanne</button>
+      </nav>
+    </div>
+
+    <main id="app" aria-live="polite">
+      <div class="state-box">
+        <h2>Laen päevaväljaannet</h2>
+        <p>Andmete lugemine failist data/latest.json.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-meta">
+        <span>Täna oluline</span>
+        <span id="footer-stats"></span>
+      </div>
+      <div>
+        Sellel lehel esitatud turuülevaated ja soovitused on üldist laadi informatiivne materjal ega kujuta endast isikustatud investeerimisnõustamist.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const REGION_LABELS = {
+      europe: "Euroopa",
+      north_america: "Põhja-Ameerika",
+      asia: "Aasia",
+    };
+
+    const VALID_TABS = new Set(["markets", "ai", "general", "extraordinary", "all"]);
+
+    const state = {
+      edition: null,
+      activeTab: getInitialTab(),
+      selectedDate: getInitialDate(),
+    };
+
+    function getInitialTab() {
+      const hash = window.location.hash.replace("#", "");
+      return VALID_TABS.has(hash) ? hash : "markets";
+    }
+
+    function getInitialDate() {
+      const params = new URLSearchParams(window.location.search);
+      const d = params.get("date");
+      return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "latest";
+    }
+
+    function esc(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      if (typeof url !== "string") return "";
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+    }
+
+    function formatEstonianDate(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "";
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const date = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      const formatted = new Intl.DateTimeFormat("et-EE", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(date);
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    function formatShortDate(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}.${m}.${y}`;
+    }
+
+    function formatGeneratedTime(isoTimestamp) {
+      if (!isoTimestamp) return "";
+      const dt = new Date(isoTimestamp);
+      if (Number.isNaN(dt.getTime())) return "";
+      return new Intl.DateTimeFormat("et-EE", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Tallinn",
+      }).format(dt);
+    }
+
+    function renderNewsCard(item, options = {}) {
+      const url = safeUrl(item.url);
+      const score = Number(item.impactScore);
+      const hasScore = Number.isFinite(score) && score > 0;
+      const scoreText = hasScore
+        ? `${options.scoreLabel || "Mõju"} ${score}/10`
+        : "";
+      const highClass = score >= 8 ? " high" : "";
+
+      const headlineHtml = url
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline)}</a>`
+        : esc(item.headline);
+
+      const sourceHtml = url
+        ? `<a class="news-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.source || "Allikas")}</a>`
+        : `<span class="news-source">${esc(item.source || "")}</span>`;
+
+      return `
+        <article class="news-card${options.compact ? " news-card-compact" : ""}">
+          <div>
+            <div class="news-meta">
+              ${sourceHtml}
+              ${scoreText ? `<span class="score-pill${highClass}">${esc(scoreText)}</span>` : ""}
+            </div>
+            <h3 class="news-headline">${headlineHtml}</h3>
+            <p class="news-summary">${esc(item.summary)}</p>
+          </div>
+          <div class="news-impact">
+            <span class="impact-label">${esc(options.impactLabel || "Mõju")}</span>${esc(item.impact)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRegionalNews(newsObj, regionOrder, options = {}) {
+      if (!newsObj) return "";
+      return regionOrder
+        .map((region) => {
+          const items = Array.isArray(newsObj[region]) ? newsObj[region] : [];
+          if (!items.length) return "";
+          const colClass = items.length === 1 ? " cols-1" : items.length === 2 ? " cols-2" : "";
+          const countLabel = items.length === 1 ? "1 uudis" : `${items.length} uudist`;
+
+          return `
+            <div class="region-group">
+              <div class="region-heading">
+                <span>${esc(REGION_LABELS[region] || region)}</span>
+                <span>${esc(countLabel)}</span>
+              </div>
+              <div class="news-grid${colClass}">
+                ${items.map((item) => renderNewsCard(item, options)).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderNotesBoard(notesObj, title, description) {
+      if (!notesObj) return "";
+      const regions = ["europe", "north_america", "asia"];
+      const columnsHtml = regions
+        .map((region) => {
+          const items = Array.isArray(notesObj[region]) ? notesObj[region] : [];
+          return `
+            <div>
+              <h4 class="notes-col-title">${esc(REGION_LABELS[region])}</h4>
+              <ul class="note-list">
+                ${items
+                  .map(
+                    (note) => `
+                  <li>
+                    <h5 class="note-item-title">${esc(note.title)}</h5>
+                    <p class="note-item-body">${esc(note.body)}</p>
+                  </li>
+                `
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="subblock">
+          <div class="subblock-header">
+            <h3 class="subblock-title">${esc(title)}</h3>
+            <p class="subblock-desc">${esc(description)}</p>
+          </div>
+          <div class="notes-board">
+            <div class="notes-columns">
+              ${columnsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecommendations(recommendations, marketsNews) {
+      if (!Array.isArray(recommendations) || !recommendations.length) return "";
+
+      const headlineById = new Map();
+      if (marketsNews) {
+        for (const region of ["europe", "north_america", "asia"]) {
+          for (const item of marketsNews[region] || []) {
+            if (item.candidateId) headlineById.set(item.candidateId, item.headline);
+          }
+        }
+      }
+
+      const order = { europe: 0, north_america: 1, asia: 2 };
+      const sorted = [...recommendations].sort(
+        (a, b) => (order[a.region] ?? 9) - (order[b.region] ?? 9)
+      );
+
+      return `
+        <div class="subblock">
+          <div class="subblock-header">
+            <h3 class="subblock-title">Investeerimissoovitused</h3>
+            <p class="subblock-desc">Sektori- ja varaklassipõhised tähelepanekud piirkondade lõikes, mitte üksikaktsiate soovitused.</p>
+          </div>
+          <div class="rec-grid">
+            ${sorted
+              .map((rec) => {
+                const refs = Array.isArray(rec.relatedCandidateIds)
+                  ? rec.relatedCandidateIds
+                      .map((id) => headlineById.get(id) || id)
+                      .filter(Boolean)
+                  : [];
+
+                return `
+                  <article class="rec-card">
+                    <div class="rec-region">${esc(REGION_LABELS[rec.region] || rec.region)}</div>
+                    <h4 class="rec-title">${esc(rec.title)}</h4>
+                    <div class="rec-tags">
+                      ${rec.assetClass ? `<span class="rec-tag">${esc(rec.assetClass)}</span>` : ""}
+                      ${rec.horizon ? `<span class="rec-tag">Horisont: ${esc(rec.horizon)}</span>` : ""}
+                    </div>
+                    <p class="rec-text">${esc(rec.rationale)}</p>
+                    <p class="rec-risks"><strong>Riskid:</strong> ${esc(rec.risks)}</p>
+                    ${refs.length ? `<div class="rec-refs">Seotud: ${esc(refs.join(" · "))}</div>` : ""}
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketsSection(markets) {
+      if (!markets) return "";
+      return `
+        <section class="edition-section" id="section-markets">
+          <div class="section-header">
+            <div class="section-kicker">Osa 1</div>
+            <h2 class="section-title">Investeerimine</h2>
+            ${markets.marketMood ? `<div class="market-mood">${esc(markets.marketMood)}</div>` : ""}
+            <p class="section-intro">${esc(markets.intro)}</p>
+          </div>
+          ${renderRegionalNews(markets.news, ["europe", "north_america", "asia"], {
+            impactLabel: "Mõju investorile",
+            scoreLabel: "Mõju",
+          })}
+          ${renderRecommendations(markets.recommendations, markets.news)}
+          ${renderNotesBoard(
+            markets.factors,
+            "Pikaajalised tegurid",
+            "Struktuursed jõud, mis kujundavad piirkondade investeerimiskeskkonda aastate lõikes."
+          )}
+        </section>
+      `;
+    }
+
+    function renderAiSection(ai) {
+      if (!ai) return "";
+      return `
+        <section class="edition-section" id="section-ai">
+          <div class="section-header">
+            <div class="section-kicker">Osa 2</div>
+            <h2 class="section-title">AI-valdkond</h2>
+            <p class="section-intro">${esc(ai.intro)}</p>
+          </div>
+          ${renderRegionalNews(ai.news, ["north_america", "europe", "asia"], {
+            impactLabel: "Mõju valdkonnale",
+            scoreLabel: "Mõju",
+          })}
+          ${renderNotesBoard(
+            ai.factors,
+            "Pikaajalised tegurid",
+            "Peamised strateegilised jõud, mis suunavad tehisintellekti arengut piirkondades."
+          )}
+        </section>
+      `;
+    }
+
+    function renderGeneralSection(general) {
+      if (!general) return "";
+      return `
+        <section class="edition-section" id="section-general">
+          <div class="section-header">
+            <div class="section-kicker">Osa 3</div>
+            <h2 class="section-title">Olulisimad uudised üldiselt</h2>
+            <p class="section-intro">${esc(general.intro)}</p>
+          </div>
+          ${renderRegionalNews(general.news, ["europe", "north_america", "asia"], {
+            impactLabel: "Tähendus",
+            scoreLabel: "Kaal",
+          })}
+          ${renderNotesBoard(
+            general.trends,
+            "Järgmise aasta tendentsid",
+            "Kolm püsivamat arengusuunda iga maailmajao kohta, mida järgmise 12 kuu jooksul jälgida. Need ei muutu igapäevaselt."
+          )}
+        </section>
+      `;
+    }
+
+    function renderExtraordinarySection(extraordinary) {
+      if (!extraordinary) return "";
+      return `
+        <section class="edition-section" id="section-extraordinary">
+          <div class="section-header">
+            <div class="section-kicker">Osa 4</div>
+            <h2 class="section-title">Huvitavamad ja erakordsemad uudised</h2>
+            <p class="section-intro">${esc(extraordinary.intro)}</p>
+          </div>
+          ${renderRegionalNews(extraordinary.news, ["europe", "north_america", "asia"], {
+            impactLabel: "Miks tähelepanuväärne",
+            scoreLabel: "Erakordsus",
+            compact: true,
+          })}
+        </section>
+      `;
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      const edition = state.edition;
+      if (!edition) return;
+
+      document.title = edition.date
+        ? `Täna oluline — ${formatShortDate(edition.date)}`
+        : "Täna oluline";
+
+      document.getElementById("masthead-date").textContent = formatEstonianDate(edition.date);
+
+      const generated = formatGeneratedTime(edition.generatedAt);
+      document.getElementById("meta-updated").textContent = generated
+        ? `Värskendatud ${generated}`
+        : "";
+
+      const statsEl = document.getElementById("footer-stats");
+      statsEl.textContent = edition.candidateCount
+        ? `Läbi vaadatud ${edition.candidateCount} kandidaatuudist`
+        : "";
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      let html = "";
+      if (state.activeTab === "all") {
+        html = [
+          renderMarketsSection(edition.markets),
+          renderAiSection(edition.ai),
+          renderGeneralSection(edition.general),
+          renderExtraordinarySection(edition.extraordinary),
+        ].join("");
+      } else if (state.activeTab === "markets") {
+        html = renderMarketsSection(edition.markets);
+      } else if (state.activeTab === "ai") {
+        html = renderAiSection(edition.ai);
+      } else if (state.activeTab === "general") {
+        html = renderGeneralSection(edition.general);
+      } else if (state.activeTab === "extraordinary") {
+        html = renderExtraordinarySection(edition.extraordinary);
+      }
+
+      app.innerHTML = html;
+    }
+
+    function renderError(title, message) {
+      document.getElementById("masthead-date").textContent = "Väljaanne puudub";
+      document.getElementById("app").innerHTML = `
+        <div class="state-box">
+          <h2>${esc(title)}</h2>
+          <p>${esc(message)}</p>
+        </div>
+      `;
+    }
+
+    async function loadArchiveIndex() {
+      const select = document.getElementById("archive-select");
+      try {
+        const res = await fetch("data/index.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const indexData = await res.json();
+        const dates = Array.isArray(indexData.dates) ? indexData.dates : [];
+        if (!dates.length) return;
+
+        select.innerHTML = [
+          `<option value="latest">Viimane (${esc(formatShortDate(indexData.latest || dates[0]))})</option>`,
+          ...dates.map(
+            (d) => `<option value="${esc(d)}">${esc(formatShortDate(d))}</option>`
+          ),
+        ].join("");
+
+        if (state.selectedDate !== "latest" && dates.includes(state.selectedDate)) {
+          select.value = state.selectedDate;
+        }
+      } catch {
+        // Kui arhiivi indeks puudub, töötab leht ikkagi failiga data/latest.json
+      }
+    }
+
+    async function loadEdition(dateKey) {
+      const targetUrl =
+        dateKey === "latest"
+          ? "data/latest.json"
+          : `data/archive/${encodeURIComponent(dateKey)}.json`;
+
+      try {
+        const res = await fetch(targetUrl, { cache: "no-cache" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        state.edition = await res.json();
+        state.selectedDate = dateKey;
+        renderApp();
+      } catch (err) {
+        renderError(
+          "Väljaannet ei õnnestunud laadida",
+          "Kontrolli, et fail data/latest.json on genereeritud ja leht avatakse veebiserveri (nt GitHub Pages) kaudu."
+        );
+      }
+    }
+
+    // Sündmuste sidumine
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        if (!VALID_TABS.has(tab)) return;
+        state.activeTab = tab;
+        history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${tab}`);
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("archive-select").addEventListener("change", (e) => {
+      const val = e.target.value;
+      const url = new URL(window.location.href);
+      if (val === "latest") {
+        url.searchParams.delete("date");
+      } else {
+        url.searchParams.set("date", val);
+      }
+      history.replaceState(null, "", url.toString());
+      loadEdition(val);
+    });
+
+    window.addEventListener("hashchange", () => {
+      const tab = getInitialTab();
+      if (tab !== state.activeTab) {
+        state.activeTab = tab;
+        renderApp();
+      }
+    });
+
+    // Käivitus
+    Promise.all([loadArchiveIndex(), loadEdition(state.selectedDate)]);
+  </script>
+</body>
+</html>
