@@ -22,6 +22,9 @@ interface PreviousContext {
   generalTrends: any | null;
 }
 
+const EVENING_WINDOW_START_MIN = 19 * 60 + 50; // 19:50
+const EVENING_WINDOW_END_MIN = 22 * 60 + 30;   // 22:30
+
 const COMMON_RULES = `Üldised reeglid iga uudise kohta:
 - candidateId PEAB olema antud kandidaatide nimekirjast (vastava piirkonna ID). Ära leiuta uudiseid ega ID-sid.
 - Kandidaadid on loetletud eeldatava piirkonna all, kuid mõni uudis on sisult teise piirkonna kohta. Vali iga piirkonna jaoks uudised, mis on sisult selle piirkonna kohta; sobimatu sisuga kandidaat jäta vahele.
@@ -43,29 +46,56 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function getTallinnTime() {
-  const now = new Date();
+function getTallinnParts(dateObj: Date) {
   const date = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Tallinn",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(now);
+  }).format(dateObj);
 
-  const hour = Number(
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Tallinn",
-      hour: "2-digit",
-      hour12: false,
-    }).format(now)
-  );
+  const timeParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Tallinn",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(dateObj);
+
+  const hour = Number(timeParts.find((p) => p.type === "hour")?.value ?? 0);
+  const minute = Number(timeParts.find((p) => p.type === "minute")?.value ?? 0);
 
   const weekday = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Tallinn",
     weekday: "short",
-  }).format(now);
+  }).format(dateObj);
 
-  return { date, hour, weekday, iso: now.toISOString(), ms: now.getTime() };
+  return {
+    date,
+    hour,
+    minute,
+    minutesOfDay: hour * 60 + minute,
+    weekday,
+    iso: dateObj.toISOString(),
+    ms: dateObj.getTime(),
+  };
+}
+
+function getTallinnTime() {
+  return getTallinnParts(new Date());
+}
+
+async function hasTodaysEveningEdition(currentDate: string): Promise<boolean> {
+  try {
+    const raw = await fs.readFile(path.resolve("data/latest.json"), "utf8");
+    const latest = JSON.parse(raw);
+    if (latest?.date !== currentDate || !latest?.generatedAt) return false;
+    const dt = new Date(latest.generatedAt);
+    if (Number.isNaN(dt.getTime())) return false;
+    const gen = getTallinnParts(dt);
+    return gen.date === currentDate && gen.minutesOfDay >= EVENING_WINDOW_START_MIN;
+  } catch {
+    return false;
+  }
 }
 
 function cleanText(raw?: string): string {
@@ -612,9 +642,20 @@ async function main() {
   const checkTime = process.argv.includes("--check-time");
   const now = getTallinnTime();
 
-  if (checkTime && now.hour !== 20) {
-    console.log(`Tallinnas on kell ${now.hour}:xx, mitte 20:xx. Jätan selle käivituse vahele.`);
-    return;
+  if (checkTime) {
+    const timeLabel = `${String(now.hour).padStart(2, "0")}:${String(now.minute).padStart(2, "0")}`;
+    if (now.minutesOfDay < EVENING_WINDOW_START_MIN || now.minutesOfDay > EVENING_WINDOW_END_MIN) {
+      console.log(
+        `Tallinnas on kell ${timeLabel} (väljaspool 19:50–22:30 akent). Jätan selle käivituse vahele.`
+      );
+      return;
+    }
+    if (await hasTodaysEveningEdition(now.date)) {
+      console.log(
+        `Tänane (${now.date}) õhtune väljaanne on juba koostatud. Jätan korduskäivituse vahele.`
+      );
+      return;
+    }
   }
 
   console.log(`Alustan väljaande "Täna oluline" koostamist (${now.date})...`);
