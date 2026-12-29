@@ -39,6 +39,10 @@ const PREFIX: Record<Section, Record<Region, string>> = {
   extraordinary: { europe: "EXT-EU", north_america: "EXT-NA", asia: "EXT-AS" },
 };
 
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function getTallinnTime() {
   const now = new Date();
   const date = new Intl.DateTimeFormat("en-CA", {
@@ -341,17 +345,22 @@ async function callGeminiSection(
   systemPrompt: string,
   userPrompt: string,
   responseSchema: any,
-  maxOutputTokens = 6144
+  startDelayMs = 0
 ) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("Puudub keskkonnamuutuja GEMINI_API_KEY");
   }
 
+  if (startDelayMs > 0) {
+    await sleep(startDelayMs);
+  }
+
   const model = process.env.GEMINI_MODEL || "gemini-3-flash-preview";
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const maxAttempts = 3;
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const t0 = Date.now();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
@@ -368,8 +377,9 @@ async function callGeminiSection(
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: userPrompt }] }],
           generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens,
+            temperature: 0.25,
+            // Piisav varu, et Gemini sisemine arutlus (thinking tokens) + JSON ei lõikuks pooleks
+            maxOutputTokens: 24576,
             responseMimeType: "application/json",
             responseSchema,
           },
@@ -378,27 +388,60 @@ async function callGeminiSection(
 
       if (!response.ok) {
         const errBody = await response.text();
-        if ((response.status === 429 || response.status >= 500) && attempt < 2) {
-          console.log(`[${label}] Ajutine viga (${response.status}), proovin 5s pärast uuesti...`);
-          await new Promise((r) => setTimeout(r, 5000));
+        if ((response.status === 429 || response.status >= 500) && attempt < maxAttempts) {
+          const waitSec = attempt * 5;
+          console.log(
+            `[${label}] Ajutine viga (${response.status}), proovin ${waitSec}s pärast uuesti (katse ${attempt}/${maxAttempts})...`
+          );
+          await sleep(waitSec * 1000);
           continue;
         }
         throw new Error(`[${label}] Gemini API viga (${response.status}): ${errBody}`);
       }
 
       const payload = await response.json();
-      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const candidate = payload?.candidates?.[0];
+      const finishReason = candidate?.finishReason;
+      const rawText = candidate?.content?.parts?.[0]?.text;
+
       if (!rawText) {
-        throw new Error(`[${label}] Gemini API tagastas tühja vastuse`);
+        if (attempt < maxAttempts) {
+          console.log(
+            `[${label}] Tühi vastus (finishReason=${finishReason}), proovin uuesti (katse ${attempt}/${maxAttempts})...`
+          );
+          await sleep(4000);
+          continue;
+        }
+        throw new Error(`[${label}] Gemini API tagastas tühja vastuse (finishReason=${finishReason})`);
       }
 
-      const parsed = JSON.parse(rawText);
-      const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-      console.log(`[${label}] Valmis ${elapsed}s jooksul.`);
-      return parsed;
+      try {
+        const parsed = JSON.parse(rawText);
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+        console.log(`[${label}] Valmis ${elapsed}s jooksul.`);
+        return parsed;
+      } catch (parseErr: any) {
+        if (attempt < maxAttempts) {
+          console.log(
+            `[${label}] Katkenud JSON (finishReason=${finishReason}), proovin uuesti (katse ${attempt}/${maxAttempts})...`
+          );
+          await sleep(4000);
+          continue;
+        }
+        throw new Error(
+          `[${label}] JSON parsimise viga (finishReason=${finishReason}): ${parseErr?.message}`
+        );
+      }
     } catch (err: any) {
-      if (attempt < 2 && (err?.name === "AbortError" || err?.code === "UND_ERR_CONNECT_TIMEOUT")) {
-        console.log(`[${label}] Päring aegus (90s), proovin uuesti...`);
+      const isRetryable =
+        err?.name === "AbortError" ||
+        err?.code === "UND_ERR_CONNECT_TIMEOUT" ||
+        err?.code === "ECONNRESET";
+      if (attempt < maxAttempts && isRetryable) {
+        console.log(
+          `[${label}] Ühendus aegus/katkes, proovin uuesti (katse ${attempt}/${maxAttempts})...`
+        );
+        await sleep(4000);
         continue;
       }
       throw err;
@@ -469,34 +512,35 @@ ${COMMON_RULES}`;
       ? `EELMISED TENDENTSID (hoia muutmata, kui pole suurt struktuurset nihet):\n${JSON.stringify(prevCtx.generalTrends)}`
       : "";
 
+  // Kerge 400ms nihe vähendab 503 koormusvigu, kuid kõik 4 osa jooksevad sisuliselt paralleelselt
   const [generalRaw, aiRaw, marketsRaw, extraordinaryRaw] = await Promise.all([
     callGeminiSection(
       "Osa 1: Üldised",
       generalPrompt,
       formatSectionCandidates(candidates, "general", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel, trendsHint),
       generalSchema,
-      5120
+      0
     ),
     callGeminiSection(
       "Osa 2: AI",
       aiPrompt,
       formatSectionCandidates(candidates, "ai", ["north_america", "europe", "asia"], now.date, prevCtx.windowLabel),
       EDITION_RESPONSE_SCHEMA.properties.ai,
-      5120
+      400
     ),
     callGeminiSection(
       "Osa 3: Investeerimine",
       marketsPrompt,
       formatSectionCandidates(candidates, "markets", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel),
       EDITION_RESPONSE_SCHEMA.properties.markets,
-      6144
+      800
     ),
     callGeminiSection(
       "Osa 4: Huvitavamad",
       extraordinaryPrompt,
       formatSectionCandidates(candidates, "extraordinary", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel),
       EDITION_RESPONSE_SCHEMA.properties.extraordinary,
-      3072
+      1200
     ),
   ]);
 
