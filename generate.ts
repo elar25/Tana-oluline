@@ -22,47 +22,15 @@ interface PreviousContext {
   generalTrends: any | null;
 }
 
-const SYSTEM_PROMPT = `Sa oled väljaande "Täna oluline" vanem toimetaja, finantsajakirjanik ja tehnoloogiaanalüütik, kes koostab iga päev kell 20.00 Eesti aja järgi kompaktse eesti-keelse päevaväljaande neljas osas:
-(1) OLULISIMAD UUDISED ÜLDISELT
-(2) AI-VALDKOND
-(3) INVESTEERIMINE
-(4) HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED
-
-Kõik esitatud kandidaatuudised on avaldatud pärast eelmist päevaväljaannet.
-
-OSA 1 — OLULISIMAD UUDISED ÜLDISELT (väljal "general"). Vali 6 uudist, mis on vastava maailmajao jaoks kõige olulisemad JÄRGMISE AASTA (järgmise 12 kuu) kontekstis (poliitika, julgeolek, ühiskond, diplomaatia, majanduspoliitika, suured riiklikud või rahvusvahelised otsused): täpselt 3 EUROOPA, 2 USA (Põhja-Ameerika) ja 1 AASIA kandidaat.
-- EUROOPA FOOKUS: vaata KOGU Euroopat (Euroopa Liit, suured Euroopa riigid, kogu maailmajao julgeolek, majandus ja ühiskond). Ära keskendu ühele väikeriigile ega Eestile; vali üle-euroopalise kaaluga uudised.
-
-OSA 2 — AI-VALDKOND (väljal "ai"). Vali 6 AI-valdkonna päeva kõige olulisemat ja mõjukamat uudist ÜLDISELT — mitte investeerimisnurga alt: täpselt 3 PÕHJA-AMEERIKA, 2 EUROOPA ja 1 AASIA kandidaat. Eelista arenguid, mis muudavad valdkonda: uued mudelid ja tooted, teaduslikud läbimurded, ohutus ja riskid, regulatsioon ja poliitika, kiibid ja arvutusvõimsus, geopoliitika, suured strateegilised otsused. Ei pea olema aktsia- ega börsiuudis.
-
-OSA 3 — INVESTEERIMINE (väljal "markets"). Vali kandidaatide hulgast 6 uudist, mis mõjutavad vastava maailmajao turge ja investeerimiskeskkonda tõenäoliselt kõige rohkem JÄRGMISE 2–3 AASTA LÕIKES (mitte lühiajaline ühepäevane hinnakõikumine): täpselt 3 EUROOPA (kogu Euroopa), 2 PÕHJA-AMEERIKA (USA ja Kanada) ja 1 AASIA kandidaat. Eelista rahapoliitikat, tööstus- ja kaubanduspoliitikat, struktuurseid turumuutusi, suuri sektoriüleseid otsuseid ja pikema mõjuga majandusnäitajaid. Seejärel kirjuta üks investeerimissoovitus Euroopa, üks Põhja-Ameerika ja üks Aasia kohta.
-
-OSA 4 — HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED (väljal "extraordinary"). Vali 6 selle maailmajao erakordset, ühekordset, üllatavat ning ehk ka pisut humoorikat sündmust (veidrad juhtumised, ebatavalised avastused, erakordsed rekordid, kummalised kohalikud sündmused, muigama panevad lood kultuurist, loodusest või igapäevaelust): täpselt 3 EUROOPA (kogu Euroopa), 2 USA (Põhja-Ameerika) ja 1 AASIA kandidaat. Väldi süngeid poliitika- ja sõjauudiseid — hoia see jaotis kerge, üllatav ja huvitav.
-
-Reeglid iga uudise kohta (kõigis 4 osas):
-- candidateId PEAB olema antud kandidaatide nimekirjast (vastava osa ja piirkonna ID). Ära leiuta uudiseid ega ID-sid.
-- Kandidaadid on loetletud eeldatava piirkonna all, kuid mõni uudis on sisult teise piirkonna kohta. Vali iga piirkonna jaoks uudised, mis on sisult selle piirkonna kohta; sobimatu sisuga kandidaati jäta vahele.
+const COMMON_RULES = `Üldised reeglid iga uudise kohta:
+- candidateId PEAB olema antud kandidaatide nimekirjast (vastava piirkonna ID). Ära leiuta uudiseid ega ID-sid.
+- Kandidaadid on loetletud eeldatava piirkonna all, kuid mõni uudis on sisult teise piirkonna kohta. Vali iga piirkonna jaoks uudised, mis on sisult selle piirkonna kohta; sobimatu sisuga kandidaat jäta vahele.
 - headline: asjalik eesti-keelne pealkiri (max ~90 tähemärki), mitte klikisööt.
-- summary: 2–3 lauset fakti kohta (mida juhtus, numbrid, osalejad). Osas 4 hoia eriti kompaktne (2 lauset).
-- impact: 1–2 lauset, miks uudis oluline või tähelepanuväärne on: osas 1 (general) maailmajao järgmise aasta arengu vaates, osas 2 (ai) AI-valdkonnale, osas 3 (markets) investoritele järgmise 2–3 aasta vaates, osas 4 (extraordinary) miks see sündmus on erakordne või muigama panev.
-- impactScore: 1–10 (osas 4 tähistab see erakordsuse taset).
-- Iga kandidaat ja iga sündmus tohib esineda ainult üks kord kogu väljaandes.
-
-Lisaväljad:
-- OSA 1 (general): intro (2–3 lauset päeva üldpildi ülevaade järgmise aasta valguses).
-- OSA 2 (ai): intro (2–3 lauset AI-valdkonna päeva ülevaade).
-- OSA 3 (markets): marketMood (köitev lühike eesti-keelne päeva tuju pealkiri), intro (2–4 lauset). Soovitused (3 tk: europe, north_america, asia): konkreetne teema/sektor/varaklass/indeks väljal title; ära soovita üksiku aktsia ostu; lisa assetClass, rationale (sidudes 2–3 aasta vaatega), risks, horizon (nt "2–3 aastat" või "12–36 kuud") ja relatedCandidateIds (osa 3 / markets ID-d).
-- OSA 4 (extraordinary): intro (1–2 lühikest lauset).
-
-JÄRGMISE AASTA TENDENTSID (osas 1 — general.trends): iga piirkonna (europe, north_america, asia) kohta täpselt 3 olulisimat tendentsi, mida selle maailmajao arengus järgmise 12 kuu jooksul jälgida (nt majandusmudeli muutus, julgeolekuarhitektuur, poliitilised jõujooned, demograafia, energiasõltumatus). Euroopa puhul vaata kogu Euroopat.
-- OLULINE STABIILSUSREEGEL: need tendentsid EI TOHI igapäevaselt muutuda. Kui kasutaja sisendis on antud eelmise päeva tendentsid, kopeeri need täpselt samal kujul edasi. Muuda konkreetset tendentsi ainult siis, kui piirkonnas on aset leidnud tõeliselt suur ja pikaajaline struktuurne nihe.
-
-PIKAAJALISED TEGURID (osades 2 ja 3): iga piirkonna (europe, north_america, asia) kohta täpselt 3 tegurit. Suured, aastaid kestvad jõud, mitte päevauudised — ära viita kandidaatidele.
-- ai.factors: tegurid, mis kujundavad AI arengut piirkonnas.
-- markets.factors: tegurid, mis kujundavad piirkonna investeerimiskeskkonda.
-- title: konkreetne, asjalik pealkiri (max ~60 tähemärki). body: 1–2 lauset.
-
-Nõuded: ainult eesti keel (v.a brändi- ja ettevõttenimed). Rahulik, asjalik toon (osas 4 võib olla kerge muie, kuid jää viisakaks ja ajakirjanduslikuks), ilma hüüumärkide ja emoji-de, ilma Markdowni. Ära väida, et soovitus on isikustatud finantsnõuanne.`;
+- summary: 2–3 lauset fakti kohta (mida juhtus, numbrid, osalejad).
+- impact: 1–2 lauset, miks uudis oluline on.
+- impactScore: 1–10.
+- Iga kandidaat ja iga sündmus tohib esineda ainult üks kord.
+- Ainult eesti keel (v.a brändi- ja ettevõttenimed). Rahulik, asjalik toon, ilma hüüumärkide ja emoji-de, ilma Markdowni.`;
 
 const PREFIX: Record<Section, Record<Region, string>> = {
   general: { europe: "GEN-EU", north_america: "GEN-NA", asia: "GEN-AS" },
@@ -88,7 +56,12 @@ function getTallinnTime() {
     }).format(now)
   );
 
-  return { date, hour, iso: now.toISOString(), ms: now.getTime() };
+  const weekday = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Tallinn",
+    weekday: "short",
+  }).format(now);
+
+  return { date, hour, weekday, iso: now.toISOString(), ms: now.getTime() };
 }
 
 function cleanText(raw?: string): string {
@@ -97,7 +70,7 @@ function cleanText(raw?: string): string {
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 280);
+    .slice(0, 260);
 }
 
 function extractUrlsFromEdition(edition: any): string[] {
@@ -128,7 +101,6 @@ async function loadPreviousContext(currentDate: string, nowMs: number): Promise<
       .sort()
       .reverse();
 
-    // Kogu viimase 7 varasema päeva URL-id, et ükski uudis ei korduks
     const priorFiles = files.filter((f) => f.replace(".json", "") < currentDate).slice(0, 7);
 
     for (const file of priorFiles) {
@@ -144,7 +116,7 @@ async function loadPreviousContext(currentDate: string, nowMs: number): Promise<
       }
     }
   } catch {
-    // Arhiivi kausta veel pole (esimene käivitus)
+    // Arhiivi kausta veel pole
   }
 
   let cutoffMs = fallbackCutoff;
@@ -167,29 +139,49 @@ async function loadPreviousContext(currentDate: string, nowMs: number): Promise<
   };
 }
 
-async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
-  const parser = new Parser({
-    timeout: 12000,
-    headers: {
-      "User-Agent": "TanaOlulineBot/1.0 (+https://github.com)",
-      Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-    },
-  });
+async function fetchXmlWithTimeout(url: string, timeoutMs = 8000): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "TanaOlulineBot/1.0 (+https://github.com)",
+        Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-  // Hoia allikad eraldi, et üks tiheda avaldamisega allikas ei tõrjuks teisi välja
+async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
+  const t0 = Date.now();
+  const parser = new Parser();
+
   const byBucketAndSource = new Map<string, Map<string, Omit<Candidate, "id">[]>>();
   const fallbackByBucketAndSource = new Map<string, Map<string, Omit<Candidate, "id">[]>>();
   const extendedCutoffMs = prevCtx.cutoffMs - 12 * 60 * 60 * 1000;
 
+  let okFeeds = 0;
+  let failedFeeds = 0;
+
   const results = await Promise.allSettled(
     FEEDS.map(async (feed) => {
-      const parsed = await parser.parseURL(feed.url);
+      const xml = await fetchXmlWithTimeout(feed.url, 8000);
+      const parsed = await parser.parseString(xml);
       return { feed, items: parsed.items ?? [] };
     })
   );
 
   for (const res of results) {
-    if (res.status !== "fulfilled") continue;
+    if (res.status !== "fulfilled") {
+      failedFeeds++;
+      continue;
+    }
+    okFeeds++;
     const { feed, items } = res.value;
     const bucketKey = `${feed.section}:${feed.region}`;
 
@@ -200,7 +192,7 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
       if (prevCtx.usedUrls.has(url)) continue;
 
       const pubDate = item.isoDate || item.pubDate;
-      if (!pubDate) continue; // Kuupäevata kirjeid ei saa eelmise aruandega võrrelda
+      if (!pubDate) continue;
       const pubMs = Date.parse(pubDate);
       if (Number.isNaN(pubMs)) continue;
 
@@ -221,7 +213,6 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
         arr.push(entry);
         srcMap.set(feed.name, arr);
       } else if (pubMs > extendedCutoffMs) {
-        // Varuvariant ainult juhuks, kui mõnes kategoorias on vaiksel päeval alla 5 värske uudise
         if (!fallbackByBucketAndSource.has(bucketKey)) {
           fallbackByBucketAndSource.set(bucketKey, new Map());
         }
@@ -233,8 +224,7 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
     }
   }
 
-  // Round-robin valik allikate vahel: igast allikast võetakse kordamööda värskeimad,
-  // et kõik allikad oleksid piirkonnas võrdselt esindatud (max 24 kandidaati kategooria kohta).
+  // Round-robin valik allikate vahel (max 15 kandidaati iga kategooria kohta = ~180 kokku)
   const seenUrls = new Set<string>(prevCtx.usedUrls);
   const seenTitles = new Set<string>();
   const candidates: Candidate[] = [];
@@ -280,9 +270,9 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
   for (const section of sections) {
     for (const region of regions) {
       const bucketKey = `${section}:${region}`;
-      let nextCounter = pickRoundRobin(
+      const nextCounter = pickRoundRobin(
         byBucketAndSource.get(bucketKey),
-        24,
+        15,
         section,
         region,
         1
@@ -294,7 +284,7 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
         );
         pickRoundRobin(
           fallbackByBucketAndSource.get(bucketKey),
-          10,
+          8,
           section,
           region,
           nextCounter
@@ -303,48 +293,41 @@ async function fetchCandidates(prevCtx: PreviousContext): Promise<Candidate[]> {
     }
   }
 
+  const sec = ((Date.now() - t0) / 1000).toFixed(1);
+  console.log(
+    `RSS-kogumine valmis ${sec}s jooksul (${okFeeds}/${FEEDS.length} allikat õnnestus, ${failedFeeds} aegus/ebaõnnestus).`
+  );
   return candidates;
 }
 
-function formatUserPrompt(
+function formatSectionCandidates(
   candidates: Candidate[],
+  section: Section,
+  regionOrder: Region[],
   date: string,
-  prevCtx: PreviousContext
+  windowLabel: string,
+  extraHeader = ""
 ): string {
-  const groups: Array<{ label: string; section: Section; region: Region }> = [
-    { label: "OSA 1 (OLULISIMAD UUDISED ÜLDISELT — JÄRGMINE AASTA) — EUROOPA", section: "general", region: "europe" },
-    { label: "OSA 1 (OLULISIMAD UUDISED ÜLDISELT — JÄRGMINE AASTA) — USA / PÕHJA-AMEERIKA", section: "general", region: "north_america" },
-    { label: "OSA 1 (OLULISIMAD UUDISED ÜLDISELT — JÄRGMINE AASTA) — AASIA", section: "general", region: "asia" },
-    { label: "OSA 2 (AI-VALDKOND) — PÕHJA-AMEERIKA", section: "ai", region: "north_america" },
-    { label: "OSA 2 (AI-VALDKOND) — EUROOPA", section: "ai", region: "europe" },
-    { label: "OSA 2 (AI-VALDKOND) — AASIA", section: "ai", region: "asia" },
-    { label: "OSA 3 (INVESTEERIMINE — 2–3 AASTA TURUMÕJU) — EUROOPA", section: "markets", region: "europe" },
-    { label: "OSA 3 (INVESTEERIMINE — 2–3 AASTA TURUMÕJU) — PÕHJA-AMEERIKA", section: "markets", region: "north_america" },
-    { label: "OSA 3 (INVESTEERIMINE — 2–3 AASTA TURUMÕJU) — AASIA", section: "markets", region: "asia" },
-    { label: "OSA 4 (HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED) — EUROOPA", section: "extraordinary", region: "europe" },
-    { label: "OSA 4 (HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED) — USA / PÕHJA-AMEERIKA", section: "extraordinary", region: "north_america" },
-    { label: "OSA 4 (HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED) — AASIA", section: "extraordinary", region: "asia" },
-  ];
+  const labels: Record<Region, string> = {
+    europe: "EUROOPA",
+    north_america: "USA / PÕHJA-AMEERIKA",
+    asia: "AASIA",
+  };
 
   const lines: string[] = [
     `Kuupäev (Eesti aeg): ${date}`,
-    `Uudiste aken: ${prevCtx.windowLabel}`,
-    `Kandidaatuudiseid kokku: ${candidates.length}`,
+    `Uudiste aken: ${windowLabel}`,
     "",
   ];
 
-  if (prevCtx.generalTrends) {
-    lines.push("=== EELMISE PÄEVA JÄRGMISE AASTA TENDENTSID (HOIA MUUTMATA, KUI POLE SUURT STRUKTUURSET NIHET) ===");
-    lines.push(JSON.stringify(prevCtx.generalTrends));
-    lines.push("");
+  if (extraHeader) {
+    lines.push(extraHeader, "");
   }
 
-  for (const g of groups) {
-    lines.push(`=== ${g.label} ===`);
-    const groupItems = candidates.filter(
-      (c) => c.section === g.section && c.region === g.region
-    );
-    for (const c of groupItems) {
+  for (const region of regionOrder) {
+    lines.push(`=== ${labels[region]} ===`);
+    const items = candidates.filter((c) => c.section === section && c.region === region);
+    for (const c of items) {
       lines.push(`[${c.id}] (${c.source}) ${c.title}${c.snippet ? ` — ${c.snippet}` : ""}`);
     }
     lines.push("");
@@ -353,10 +336,12 @@ function formatUserPrompt(
   return lines.join("\n");
 }
 
-async function requestEditionPlan(
-  candidates: Candidate[],
-  date: string,
-  prevCtx: PreviousContext
+async function callGeminiSection(
+  label: string,
+  systemPrompt: string,
+  userPrompt: string,
+  responseSchema: any,
+  maxOutputTokens = 6144
 ) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -366,43 +351,165 @@ async function requestEditionPlan(
   const model = process.env.GEMINI_MODEL || "gemini-3-flash-preview";
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey,
-    },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: SYSTEM_PROMPT }],
-      },
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: formatUserPrompt(candidates, date, prevCtx) }],
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const t0 = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 90000);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-      ],
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 16384,
-        responseMimeType: "application/json",
-        responseSchema: EDITION_RESPONSE_SCHEMA,
-      },
-    }),
-  });
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens,
+            responseMimeType: "application/json",
+            responseSchema,
+          },
+        }),
+      });
 
-  if (!response.ok) {
-    const errBody = await response.text();
-    throw new Error(`Gemini API viga (${response.status}): ${errBody}`);
+      if (!response.ok) {
+        const errBody = await response.text();
+        if ((response.status === 429 || response.status >= 500) && attempt < 2) {
+          console.log(`[${label}] Ajutine viga (${response.status}), proovin 5s pärast uuesti...`);
+          await new Promise((r) => setTimeout(r, 5000));
+          continue;
+        }
+        throw new Error(`[${label}] Gemini API viga (${response.status}): ${errBody}`);
+      }
+
+      const payload = await response.json();
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        throw new Error(`[${label}] Gemini API tagastas tühja vastuse`);
+      }
+
+      const parsed = JSON.parse(rawText);
+      const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+      console.log(`[${label}] Valmis ${elapsed}s jooksul.`);
+      return parsed;
+    } catch (err: any) {
+      if (attempt < 2 && (err?.name === "AbortError" || err?.code === "UND_ERR_CONNECT_TIMEOUT")) {
+        console.log(`[${label}] Päring aegus (90s), proovin uuesti...`);
+        continue;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
+async function generateAllSections(
+  candidates: Candidate[],
+  now: ReturnType<typeof getTallinnTime>,
+  prevCtx: PreviousContext
+) {
+  // Hoia järgmise aasta tendentsid täiesti muutumatuna (värskenda ainult kui puuduvad või pühapäeviti)
+  const reuseTrends = Boolean(prevCtx.generalTrends) && now.weekday !== "Sun";
+
+  const generalSchema = reuseTrends
+    ? {
+        type: "OBJECT",
+        properties: {
+          intro: EDITION_RESPONSE_SCHEMA.properties.general.properties.intro,
+          news: EDITION_RESPONSE_SCHEMA.properties.general.properties.news,
+        },
+        required: ["intro", "news"],
+      }
+    : EDITION_RESPONSE_SCHEMA.properties.general;
+
+  const generalPrompt = `Sa oled väljaande "Täna oluline" vanem toimetaja. Koostad osa 1: OLULISIMAD UUDISED ÜLDISELT.
+Vali kandidaatide hulgast 6 uudist, mis on vastava maailmajao jaoks kõige olulisemad JÄRGMISE AASTA (järgmise 12 kuu) kontekstis (poliitika, julgeolek, ühiskond, diplomaatia, majanduspoliitika, suured riiklikud või rahvusvahelised otsused): täpselt 3 EUROOPA, 2 USA (Põhja-Ameerika) ja 1 AASIA kandidaat.
+- EUROOPA FOOKUS: vaata KOGU Euroopat (EL, suured Euroopa riigid, kogu maailmajao julgeolek ja ühiskond). Ära keskendu ühele väikeriigile.
+- intro: 2–3 lauset päeva üldpildi ülevaade järgmise aasta valguses.
+- impact: 1–2 lauset, miks uudis on oluline maailmajao järgmise aasta arengu vaates.
+${
+  reuseTrends
+    ? ""
+    : `- trends: iga piirkonna (europe, north_america, asia) kohta täpselt 3 püsivamat tendentsi, mida järgmise 12 kuu jooksul jälgida. Kui sisendis on eelmised tendentsid, jäta need samaks, v.a suure struktuurse nihke korral. title max ~60 tähemärki, body 1–2 lauset.`
+}
+${COMMON_RULES}`;
+
+  const aiPrompt = `Sa oled väljaande "Täna oluline" tehnoloogiaanalüütik. Koostad osa 2: AI-VALDKOND.
+Vali 6 AI-valdkonna päeva kõige olulisemat ja mõjukamat uudist ÜLDISELT — mitte investeerimisnurga alt: täpselt 3 PÕHJA-AMEERIKA, 2 EUROOPA ja 1 AASIA kandidaat.
+Eelista arenguid, mis muudavad valdkonda: uued mudelid ja tooted, teaduslikud läbimurded, ohutus ja riskid, regulatsioon ja poliitika, kiibid ja arvutusvõimsus, geopoliitika, suured strateegilised otsused. Ei pea olema aktsia- ega börsiuudis.
+- intro: 2–3 lauset AI-valdkonna päeva ülevaade.
+- impact: 1–2 lauset, miks uudis on oluline AI-valdkonnale (tehnoloogia, kasutus, regulatsioon, konkurents).
+- factors: iga piirkonna (europe, north_america, asia) kohta täpselt 3 pikaajalist tegurit, mis kujundavad AI arengut (aastaid kestvad jõud, mitte päevauudised; ära viita kandidaatidele). title max ~60 tähemärki, body 1–2 lauset.
+${COMMON_RULES}`;
+
+  const marketsPrompt = `Sa oled väljaande "Täna oluline" vanem finantsajakirjanik. Koostad osa 3: INVESTEERIMINE.
+Vali 6 uudist, mis mõjutavad vastava maailmajao turge ja investeerimiskeskkonda tõenäoliselt kõige rohkem JÄRGMISE 2–3 AASTA LÕIKES (mitte ühepäevane hinnakõikumine): täpselt 3 EUROOPA (kogu Euroopa), 2 PÕHJA-AMEERIKA (USA ja Kanada) ja 1 AASIA kandidaat.
+- marketMood: köitev lühike eesti-keelne päeva tuju pealkiri.
+- intro: 2–4 lauset päeva ülevaade.
+- impact: 1–2 lauset, miks uudis on oluline investoritele järgmise 2–3 aasta vaates (varaklassid, sektorid, riskid).
+- recommendations (3 tk: europe, north_america, asia): konkreetne teema/sektor/varaklass/indeks väljal title; ära soovita üksiku aktsia ostu; lisa assetClass, rationale (2–3 aasta vaates), risks, horizon (nt "2–3 aastat" või "12–36 kuud") ja relatedCandidateIds. Ära väida, et soovitus on isikustatud finantsnõuanne.
+- factors: iga piirkonna (europe, north_america, asia) kohta täpselt 3 pikaajalist tegurit, mis kujundavad investeerimiskeskkonda (aastaid kestvad jõud, ära viita kandidaatidele). title max ~60 tähemärki, body 1–2 lauset.
+${COMMON_RULES}`;
+
+  const extraordinaryPrompt = `Sa oled väljaande "Täna oluline" toimetaja. Koostad osa 4: HUVITAVAMAD JA ERAKORDSEMAD SÜNDMUSED.
+Vali 6 selle maailmajao erakordset, ühekordset, üllatavat ning ehk ka pisut humoorikat sündmust (veidrad juhtumised, ebatavalised avastused, erakordsed rekordid, muigama panevad lood kultuurist, loodusest, teadusest või igapäevaelust): täpselt 3 EUROOPA (kogu Euroopa), 2 USA (Põhja-Ameerika) ja 1 AASIA kandidaat. Väldi süngeid poliitika- ja sõjauudiseid.
+- intro: 1–2 lühikest lauset.
+- summary: hoia kompaktne (2 lauset).
+- impact: 1–2 lauset, miks see sündmus on erakordne või muigama panev.
+- impactScore: 1–10 (erakordsuse tase).
+${COMMON_RULES}`;
+
+  const trendsHint =
+    !reuseTrends && prevCtx.generalTrends
+      ? `EELMISED TENDENTSID (hoia muutmata, kui pole suurt struktuurset nihet):\n${JSON.stringify(prevCtx.generalTrends)}`
+      : "";
+
+  const [generalRaw, aiRaw, marketsRaw, extraordinaryRaw] = await Promise.all([
+    callGeminiSection(
+      "Osa 1: Üldised",
+      generalPrompt,
+      formatSectionCandidates(candidates, "general", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel, trendsHint),
+      generalSchema,
+      5120
+    ),
+    callGeminiSection(
+      "Osa 2: AI",
+      aiPrompt,
+      formatSectionCandidates(candidates, "ai", ["north_america", "europe", "asia"], now.date, prevCtx.windowLabel),
+      EDITION_RESPONSE_SCHEMA.properties.ai,
+      5120
+    ),
+    callGeminiSection(
+      "Osa 3: Investeerimine",
+      marketsPrompt,
+      formatSectionCandidates(candidates, "markets", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel),
+      EDITION_RESPONSE_SCHEMA.properties.markets,
+      6144
+    ),
+    callGeminiSection(
+      "Osa 4: Huvitavamad",
+      extraordinaryPrompt,
+      formatSectionCandidates(candidates, "extraordinary", ["europe", "north_america", "asia"], now.date, prevCtx.windowLabel),
+      EDITION_RESPONSE_SCHEMA.properties.extraordinary,
+      3072
+    ),
+  ]);
+
+  if (reuseTrends) {
+    generalRaw.trends = prevCtx.generalTrends;
   }
 
-  const payload = await response.json();
-  const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    throw new Error("Gemini API tagastas tühja vastuse");
-  }
-
-  return JSON.parse(rawText);
+  return {
+    general: generalRaw,
+    ai: aiRaw,
+    markets: marketsRaw,
+    extraordinary: extraordinaryRaw,
+  };
 }
 
 function hydrateEdition(
@@ -457,6 +564,7 @@ function hydrateEdition(
 }
 
 async function main() {
+  const totalStart = Date.now();
   const checkTime = process.argv.includes("--check-time");
   const now = getTallinnTime();
 
@@ -476,7 +584,7 @@ async function main() {
     throw new Error(`Liiga vähe kandidaatuudiseid (${candidates.length}), katkestan.`);
   }
 
-  const rawPlan = await requestEditionPlan(candidates, now.date, prevCtx);
+  const rawPlan = await generateAllSections(candidates, now, prevCtx);
   const edition = hydrateEdition(rawPlan, candidates, {
     date: now.date,
     iso: now.iso,
@@ -503,7 +611,8 @@ async function main() {
     "utf8"
   );
 
-  console.log(`Valmis. Salvestatud data/latest.json ja data/archive/${now.date}.json`);
+  const totalSec = ((Date.now() - totalStart) / 1000).toFixed(1);
+  console.log(`Valmis ${totalSec}s jooksul. Salvestatud data/latest.json ja data/archive/${now.date}.json`);
 }
 
 main().catch((err) => {
