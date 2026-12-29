@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "tsx scripts/generate.ts",
-    "generate:scheduled": "tsx scripts/generate.ts --check-time"
+    "generate": "tsx generate.ts",
+    "generate:scheduled": "tsx generate.ts --check-time"
   },
   "dependencies": {
     "rss-parser": "^3.13.0"
