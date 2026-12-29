@@ -7,7 +7,7 @@
   <meta name="description" content="Igapäevane kell 20.00 ilmuv ülevaade: olulisimad uudised üldiselt, AI-valdkond, investeerimine ja huvitavamad sündmused." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf8f4;
@@ -209,7 +209,7 @@
       margin: 0 0 10px;
       font-family: var(--serif);
       font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.01em;
     }
@@ -222,7 +222,7 @@
       border-left: 3px solid var(--accent);
       font-family: var(--serif);
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
     }
 
@@ -232,6 +232,26 @@
       font-size: 16px;
       line-height: 1.65;
       color: var(--ink-secondary);
+    }
+
+    .section-criteria {
+      margin: 12px 0 0;
+      padding: 9px 13px;
+      background: var(--surface-muted);
+      border-left: 2px solid var(--rule-strong);
+      max-width: 82ch;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .section-criteria strong {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-right: 6px;
     }
 
     /* Piirkondlikud plokid */
@@ -320,8 +340,8 @@
       margin: 0 0 10px;
       font-family: var(--serif);
       font-size: 19px;
-      font-weight: 500;
-      line-height: 1.3;
+      font-weight: 700;
+      line-height: 1.28;
       color: var(--ink);
     }
 
@@ -374,7 +394,7 @@
       margin: 0 0 4px;
       font-family: var(--serif);
       font-size: 22px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .subblock-desc {
@@ -411,7 +431,7 @@
       margin: 0;
       font-family: var(--serif);
       font-size: 19px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 1.28;
     }
 
@@ -494,7 +514,7 @@
       margin: 0 0 3px;
       font-family: var(--serif);
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.3;
       color: var(--ink);
     }
@@ -520,7 +540,7 @@
       margin: 0 0 10px;
       font-family: var(--serif);
       font-size: 22px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .state-box p {
@@ -663,6 +683,17 @@
       asia: "Aasia",
     };
 
+    const SECTION_CRITERIA = {
+      general:
+        "Pärast eelmist aruannet avaldatud uudised, millel on kogu vastava maailmajao (sh kogu Euroopa) arengule suurim mõju järgmise 12 kuu lõikes. Valik: 3 Euroopa, 2 Põhja-Ameerika ja 1 Aasia uudis.",
+      ai:
+        "Pärast eelmist aruannet avaldatud AI-valdkonna kaalukaimad arengud üldiselt — uued mudelid, teadus, kiibid, ohutus, regulatsioon ja geopoliitika, mitte börsiuudised. Valik: 3 Põhja-Ameerika, 2 Euroopa ja 1 Aasia uudis.",
+      markets:
+        "Pärast eelmist aruannet avaldatud uudised, mis mõjutavad vastava maailmajao turge ja investeerimiskeskkonda tõenäoliselt enim järgmise 2–3 aasta lõikes. Valik: 3 Euroopa, 2 Põhja-Ameerika ja 1 Aasia uudis.",
+      extraordinary:
+        "Pärast eelmist aruannet avaldatud erakordsed, ühekordsed, üllatavad ning pisut humoorikad sündmused kultuurist, teadusest, loodusest ja igapäevaelust. Valik: 3 Euroopa, 2 Põhja-Ameerika ja 1 Aasia uudis.",
+    };
+
     const VALID_TABS = new Set(["general", "ai", "markets", "extraordinary", "all"]);
 
     const state = {
@@ -729,6 +760,12 @@
         minute: "2-digit",
         timeZone: "Europe/Tallinn",
       }).format(dt);
+    }
+
+    function renderCriteriaBox(sectionKey) {
+      const text = SECTION_CRITERIA[sectionKey];
+      if (!text) return "";
+      return `<p class="section-criteria"><strong>Valikualus</strong>${esc(text)}</p>`;
     }
 
     function renderNewsCard(item, options = {}) {
@@ -890,6 +927,7 @@
             <div class="section-kicker">Osa 1 · Järgmise aasta vaade</div>
             <h2 class="section-title">Olulisimad uudised üldiselt</h2>
             <p class="section-intro">${esc(general.intro)}</p>
+            ${renderCriteriaBox("general")}
           </div>
           ${renderRegionalNews(general.news, ["europe", "north_america", "asia"], {
             impactLabel: "Tähendus järgmisel aastal",
@@ -912,6 +950,7 @@
             <div class="section-kicker">Osa 2</div>
             <h2 class="section-title">AI-valdkond</h2>
             <p class="section-intro">${esc(ai.intro)}</p>
+            ${renderCriteriaBox("ai")}
           </div>
           ${renderRegionalNews(ai.news, ["north_america", "europe", "asia"], {
             impactLabel: "Mõju valdkonnale",
@@ -935,6 +974,7 @@
             <h2 class="section-title">Investeerimine</h2>
             ${markets.marketMood ? `<div class="market-mood">${esc(markets.marketMood)}</div>` : ""}
             <p class="section-intro">${esc(markets.intro)}</p>
+            ${renderCriteriaBox("markets")}
           </div>
           ${renderRegionalNews(markets.news, ["europe", "north_america", "asia"], {
             impactLabel: "Mõju 2–3 aasta vaates",
@@ -958,6 +998,7 @@
             <div class="section-kicker">Osa 4 · Erakordsed ja ühekordsed sündmused</div>
             <h2 class="section-title">Huvitavamad</h2>
             <p class="section-intro">${esc(extraordinary.intro)}</p>
+            ${renderCriteriaBox("extraordinary")}
           </div>
           ${renderRegionalNews(extraordinary.news, ["europe", "north_america", "asia"], {
             impactLabel: "Miks tähelepanuväärne",
