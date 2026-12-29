@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Täna oluline</title>
-  <meta name="description" content="Igapäevane kell 20.00 ilmuv ülevaade: investeerimine, AI-valdkond, olulisimad ülduudised ja huvitavamad arengud." />
+  <meta name="description" content="Igapäevane kell 20.00 ilmuv ülevaade: olulisimad uudised üldiselt, AI-valdkond, investeerimine ja huvitavamad sündmused." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -624,15 +624,15 @@
 
     <header class="masthead">
       <h1>Täna oluline</h1>
-      <p class="masthead-sub">Investeerimine, tehisintellekt, maailmapilt ja tähelepanuväärsed arengud</p>
+      <p class="masthead-sub">Maailmapilt, tehisintellekt, investeerimine ja erakordsed sündmused</p>
       <div id="masthead-date" class="masthead-date">Laen väljaannet...</div>
     </header>
 
     <div class="nav-wrap">
       <nav class="nav" aria-label="Väljaande jaotised">
-        <button class="nav-btn active" data-tab="markets" type="button">1. Investeerimine</button>
+        <button class="nav-btn active" data-tab="general" type="button">1. Olulisimad üldiselt</button>
         <button class="nav-btn" data-tab="ai" type="button">2. AI-valdkond</button>
-        <button class="nav-btn" data-tab="general" type="button">3. Olulisimad üldiselt</button>
+        <button class="nav-btn" data-tab="markets" type="button">3. Investeerimine</button>
         <button class="nav-btn" data-tab="extraordinary" type="button">4. Huvitavamad</button>
         <button class="nav-btn nav-all" data-tab="all" type="button">Kogu väljaanne</button>
       </nav>
@@ -663,7 +663,7 @@
       asia: "Aasia",
     };
 
-    const VALID_TABS = new Set(["markets", "ai", "general", "extraordinary", "all"]);
+    const VALID_TABS = new Set(["general", "ai", "markets", "extraordinary", "all"]);
 
     const state = {
       edition: null,
@@ -673,7 +673,7 @@
 
     function getInitialTab() {
       const hash = window.location.hash.replace("#", "");
-      return VALID_TABS.has(hash) ? hash : "markets";
+      return VALID_TABS.has(hash) ? hash : "general";
     }
 
     function getInitialDate() {
@@ -882,25 +882,23 @@
       `;
     }
 
-    function renderMarketsSection(markets) {
-      if (!markets) return "";
+    function renderGeneralSection(general) {
+      if (!general) return "";
       return `
-        <section class="edition-section" id="section-markets">
+        <section class="edition-section" id="section-general">
           <div class="section-header">
-            <div class="section-kicker">Osa 1</div>
-            <h2 class="section-title">Investeerimine</h2>
-            ${markets.marketMood ? `<div class="market-mood">${esc(markets.marketMood)}</div>` : ""}
-            <p class="section-intro">${esc(markets.intro)}</p>
+            <div class="section-kicker">Osa 1 · Järgmise aasta vaade</div>
+            <h2 class="section-title">Olulisimad uudised üldiselt</h2>
+            <p class="section-intro">${esc(general.intro)}</p>
           </div>
-          ${renderRegionalNews(markets.news, ["europe", "north_america", "asia"], {
-            impactLabel: "Mõju investorile",
-            scoreLabel: "Mõju",
+          ${renderRegionalNews(general.news, ["europe", "north_america", "asia"], {
+            impactLabel: "Tähendus järgmisel aastal",
+            scoreLabel: "Kaal",
           })}
-          ${renderRecommendations(markets.recommendations, markets.news)}
           ${renderNotesBoard(
-            markets.factors,
-            "Pikaajalised tegurid",
-            "Struktuursed jõud, mis kujundavad piirkondade investeerimiskeskkonda aastate lõikes."
+            general.trends,
+            "Järgmise aasta tendentsid",
+            "Kolm püsivamat arengusuunda iga maailmajao kohta, mida järgmise 12 kuu jooksul jälgida. Need ei muutu igapäevaselt."
           )}
         </section>
       `;
@@ -928,23 +926,25 @@
       `;
     }
 
-    function renderGeneralSection(general) {
-      if (!general) return "";
+    function renderMarketsSection(markets) {
+      if (!markets) return "";
       return `
-        <section class="edition-section" id="section-general">
+        <section class="edition-section" id="section-markets">
           <div class="section-header">
-            <div class="section-kicker">Osa 3</div>
-            <h2 class="section-title">Olulisimad uudised üldiselt</h2>
-            <p class="section-intro">${esc(general.intro)}</p>
+            <div class="section-kicker">Osa 3 · 2–3 aasta turumõju</div>
+            <h2 class="section-title">Investeerimine</h2>
+            ${markets.marketMood ? `<div class="market-mood">${esc(markets.marketMood)}</div>` : ""}
+            <p class="section-intro">${esc(markets.intro)}</p>
           </div>
-          ${renderRegionalNews(general.news, ["europe", "north_america", "asia"], {
-            impactLabel: "Tähendus",
-            scoreLabel: "Kaal",
+          ${renderRegionalNews(markets.news, ["europe", "north_america", "asia"], {
+            impactLabel: "Mõju 2–3 aasta vaates",
+            scoreLabel: "Mõju",
           })}
+          ${renderRecommendations(markets.recommendations, markets.news)}
           ${renderNotesBoard(
-            general.trends,
-            "Järgmise aasta tendentsid",
-            "Kolm püsivamat arengusuunda iga maailmajao kohta, mida järgmise 12 kuu jooksul jälgida. Need ei muutu igapäevaselt."
+            markets.factors,
+            "Pikaajalised tegurid",
+            "Struktuursed jõud, mis kujundavad piirkondade investeerimiskeskkonda aastate lõikes."
           )}
         </section>
       `;
@@ -955,8 +955,8 @@
       return `
         <section class="edition-section" id="section-extraordinary">
           <div class="section-header">
-            <div class="section-kicker">Osa 4</div>
-            <h2 class="section-title">Huvitavamad ja erakordsemad uudised</h2>
+            <div class="section-kicker">Osa 4 · Erakordsed ja ühekordsed sündmused</div>
+            <h2 class="section-title">Huvitavamad</h2>
             <p class="section-intro">${esc(extraordinary.intro)}</p>
           </div>
           ${renderRegionalNews(extraordinary.news, ["europe", "north_america", "asia"], {
@@ -980,13 +980,15 @@
       document.getElementById("masthead-date").textContent = formatEstonianDate(edition.date);
 
       const generated = formatGeneratedTime(edition.generatedAt);
-      document.getElementById("meta-updated").textContent = generated
-        ? `Värskendatud ${generated}`
-        : "";
+      const windowStart = formatGeneratedTime(edition.windowStart);
+      const metaParts = [];
+      if (generated) metaParts.push(`Värskendatud ${generated}`);
+      if (windowStart) metaParts.push(`Uudised alates ${windowStart}`);
+      document.getElementById("meta-updated").textContent = metaParts.join(" · ");
 
       const statsEl = document.getElementById("footer-stats");
       statsEl.textContent = edition.candidateCount
-        ? `Läbi vaadatud ${edition.candidateCount} kandidaatuudist`
+        ? `Läbi vaadatud ${edition.candidateCount} uut kandidaatuudist`
         : "";
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -996,17 +998,17 @@
       let html = "";
       if (state.activeTab === "all") {
         html = [
-          renderMarketsSection(edition.markets),
-          renderAiSection(edition.ai),
           renderGeneralSection(edition.general),
+          renderAiSection(edition.ai),
+          renderMarketsSection(edition.markets),
           renderExtraordinarySection(edition.extraordinary),
         ].join("");
-      } else if (state.activeTab === "markets") {
-        html = renderMarketsSection(edition.markets);
-      } else if (state.activeTab === "ai") {
-        html = renderAiSection(edition.ai);
       } else if (state.activeTab === "general") {
         html = renderGeneralSection(edition.general);
+      } else if (state.activeTab === "ai") {
+        html = renderAiSection(edition.ai);
+      } else if (state.activeTab === "markets") {
+        html = renderMarketsSection(edition.markets);
       } else if (state.activeTab === "extraordinary") {
         html = renderExtraordinarySection(edition.extraordinary);
       }
