@@ -1,0 +1,458 @@
+{
+  "title": "Täna oluline",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T08:34:56.361Z",
+  "candidateCount": 227,
+  "markets": {
+    "marketMood": "Geopoliitiline ebakindlus ja keskpanga surve",
+    "intro": "Aasta lõpp toob turgudele pingeid seoses USA sõjalise operatsiooniga Kuubal ja uute tehnoloogiapiirangutega Hiina suunal. Investorid jälgivad tähelepanelikult Föderaalreservi ja Valge Maja vahelist vastasseisu, mis võib mõjutada tulevast rahapoliitikat.",
+    "news": {
+      "europe": [
+        {
+          "candidateId": "MKT-EU-07",
+          "headline": "Kaheksa graafikut mis defineerisid 2026. aasta globaalsed turud",
+          "summary": "Aasta jooksul kujundasid turge peamiselt Iraani sõda ja tehisintellekti buum. Nafta, kütusehinnad, Nvidia aktsia ja riigivõlakirjad olid peamised varaklassid, mis näitasid suurimat volatiilsust.",
+          "impact": "Investoritele annab see ülevaate peamistest trendidest, mis tõenäoliselt jätkavad turgude mõjutamist ka 2027. aastal.",
+          "impactScore": 7,
+          "source": "CNBC Europe News",
+          "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+          "publishedAt": "2026-12-29T06:20:47.000Z"
+        },
+        {
+          "candidateId": "MKT-EU-10",
+          "headline": "Euroopa IPO-de maht kahanes 2026. aastal vastuvoolu maailmale",
+          "summary": "Erinevalt globaalsest trendist vähenes Euroopas uute börsiletulekute arv. Paljud ettevõtted lükkasid oma plaane edasi geopoliitilise ebakindluse ja tarkvara- ning kaitsesektori ebastabiilsuse tõttu.",
+          "impact": "See viitab Euroopa kapitaliturgude ettevaatlikkusele ja investorite madalamale riskivalmidusele regiooni suhtes.",
+          "impactScore": 6,
+          "source": "Financial Times Europe",
+          "url": "https://www.ft.com/content/5325fdfe-333f-47cc-89df-28e8b371a901?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-29T05:00:12.000Z"
+        },
+        {
+          "candidateId": "MKT-EU-16",
+          "headline": "LHV Bank murdis Eesti suurimate dividendimaksjate esikolmikusse",
+          "summary": "Äripäeva värskes dividendide edetabelis jõudis LHV Bank suurimate maksjate hulka. Esikolmikus domineerivad endiselt pangad, kuid nüüd on seal esindatud ka kohalik kapital.",
+          "impact": "Kohalikele investoritele kinnitab see pangandussektori jätkuvat tugevust ja dividendiaktsiate atraktiivsust Eestis.",
+          "impactScore": 7,
+          "source": "Äripäev",
+          "url": "https://www.aripaev.ee/top/2026/12/29/dividendide-topis-murdis-lhv-bank-suurimate-maksjate-hulka",
+          "publishedAt": "2026-12-29T04:00:00.000Z"
+        }
+      ],
+      "north_america": [
+        {
+          "candidateId": "MKT-NA-06",
+          "headline": "Trump nimetas Föderaalreservi USA suurimaks vaenlaseks",
+          "summary": "President Donald Trump ründas taas keskpanka, süüdistades neid kõrgetes laenukuludes ja nimetades institutsiooni riigi ohtlikemaks vaenlaseks. Wall Street on seni rünnakuid ignoreerinud, kuid poliitiline surve kasvab.",
+          "impact": "Vastasseis võib tekitada ebakindlust USA rahapoliitika sõltumatuse osas, mis on turgude stabiilsuse alustala.",
+          "impactScore": 9,
+          "source": "MarketWatch Top Stories",
+          "url": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories",
+          "publishedAt": "2026-12-28T20:59:00.000Z"
+        },
+        {
+          "candidateId": "MKT-NA-07",
+          "headline": "Maagaasi hinnad langesid soojema ilma ja Kuuba konflikti tõttu",
+          "summary": "Maagaasi futuurid langesid, kuna prognoositakse pehmet talve ja USA rünnak Kuubale tekitas hirme pakkumise ülejäägi ees. Enamik Mehhiko lahe ekspordist peab läbima Kuuba lähedasi veeteid.",
+          "impact": "Energiasektori investorid peavad arvestama nii ilmastikuolude kui ka uute geopoliitiliste riskidega tarneahelates.",
+          "impactScore": 8,
+          "source": "MarketWatch Top Stories",
+          "url": "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories",
+          "publishedAt": "2026-12-28T20:55:00.000Z"
+        }
+      ],
+      "asia": [
+        {
+          "candidateId": "MKT-AS-05",
+          "headline": "Hiina kinnisvarahiid Vanke aktsia langes rekordmadalale",
+          "summary": "Vanke aktsia hind kukkus ajaloolisele miinimumtasemele seoses 1,9 miljardi dollari suuruse võla ümberstruktureerimise plaaniga. See peegeldab Hiina kinnisvarasektori jätkuvaid sügavaid probleeme.",
+          "impact": "Investorite usaldus Hiina kinnisvaraturu vastu püsib madal, mõjutades laiemalt Aasia arenevate turgude sentimenti.",
+          "impactScore": 8,
+          "source": "Nikkei Asia",
+          "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/china-vanke-shares-hit-record-low-on-1.9bn-debt-restructuring-plan",
+          "publishedAt": "2026-12-29T08:34:58.049Z"
+        }
+      ]
+    },
+    "recommendations": [
+      {
+        "region": "europe",
+        "title": "Pangandussektori dividendiaktsiad",
+        "assetClass": "Aktsiad",
+        "rationale": "LHV Banki tõus dividendimaksjate tippu näitab sektori tugevat rahavoogu ja võimet premeerida aktsionäre ka ebakindlas keskkonnas.",
+        "risks": "Majanduslangusest tingitud laenukahjumite kasv ja võimalikud regulatiivsed muudatused pangandusmaksude osas.",
+        "horizon": "6–12 kuud",
+        "relatedCandidateIds": [
+          "MKT-EU-16"
+        ]
+      },
+      {
+        "region": "north_america",
+        "title": "Energiasektori tuletisinstrumendid",
+        "assetClass": "Futuurid",
+        "rationale": "Maagaasi hindade praegune langus ja geopoliitiline volatiilsus pakuvad võimalusi lühiajaliseks kauplemiseks ja riskide maandamiseks.",
+        "risks": "Oodatust külmem ilm võib hinnad kiiresti üles lükata ja Kuuba konflikti eskaleerumine võib tarneid piirata.",
+        "horizon": "1–3 kuud",
+        "relatedCandidateIds": [
+          "MKT-NA-07"
+        ]
+      },
+      {
+        "region": "asia",
+        "title": "Kinnisvarasektori võlakirjad",
+        "assetClass": "Võlakirjad",
+        "rationale": "Vanke restruktureerimine võib pakkuda võimalusi riskialtimatele investoritele, kui riiklik toetus sektorile peaks suurenema.",
+        "risks": "Võlgade ümberstruktureerimise ebaõnnestumine ja Hiina majanduskasvu edasine aeglustumine.",
+        "horizon": "12–24 kuud",
+        "relatedCandidateIds": [
+          "MKT-AS-05"
+        ]
+      }
+    ],
+    "factors": {
+      "europe": [
+        {
+          "title": "Energiahindade volatiilsus",
+          "body": "Euroopa majandus püsib tundlikuna globaalsete energiaturgude kõikumiste suhtes, mis mõjutab otseselt tootmiskulusid."
+        },
+        {
+          "title": "Fiskaalreeglite karmistamine",
+          "body": "Euroopa Liidu riigid liiguvad rangema eelarvepoliitika suunas, mis võib piirata riiklikke investeeringuid ja majanduskasvu."
+        },
+        {
+          "title": "Pangandussektori konsolideerumine",
+          "body": "Suuremad pangad tugevdavad oma positsioone, pakkudes investoritele stabiilset dividenditulu keset turu volatiilsust."
+        }
+      ],
+      "north_america": [
+        {
+          "title": "Föderaalreservi sõltumatus",
+          "body": "Poliitiline surve keskpangale tekitab küsimusi intressimäärade pikaajalise trajektoori ja inflatsiooni ohjeldamise kohta."
+        },
+        {
+          "title": "Tehnoloogiasektori regulatsioon",
+          "body": "Uued ekspordipiirangud ja monopolivastased uurimised kujundavad ümber USA suurimate tehnoloogiaettevõtete kasvuväljavaateid."
+        },
+        {
+          "title": "Fiskaalpoliitika suund",
+          "body": "Valitsuse kulutused ja maksupoliitika muudatused mõjutavad otseselt ettevõtete kasumlikkust ja aktsiaturgude dünaamikat."
+        }
+      ],
+      "asia": [
+        {
+          "title": "Kinnisvaraturu kriis",
+          "body": "Hiina kinnisvarasektori võlaprobleemid jäävad peamiseks riskiteguriks, mis mõjutab kogu regiooni majanduslikku stabiilsust."
+        },
+        {
+          "title": "Demograafilised muutused",
+          "body": "Rahvastiku vananemine Ida-Aasias sunnib riike investeerima automatiseerimisse ja muutma oma majandusmudeleid."
+        },
+        {
+          "title": "Kaubandussuhted läänega",
+          "body": "Pinged USA-ga tehnoloogia ja tariifide osas sunnivad Aasia riike otsima uusi turge ja mitmekesistama tarneahelaid."
+        }
+      ]
+    }
+  },
+  "ai": {
+    "intro": "AI-valdkond liigub 2027. aasta lävel regulatiivse surve ja tehnoloogilise optimeerimise tähe all. USA ekspordipiirangud ja uued küberohud sunnivad ettevõtteid oma strateegiaid kiiresti ümber hindama, samas kui mudelite efektiivsus kasvab.",
+    "news": {
+      "europe": [
+        {
+          "candidateId": "AI-EU-03",
+          "headline": "OpenAI Codex võimaldab nüüd iPhone rakenduste eelvaadet brauseris",
+          "summary": "Codex Cloud suudab nüüd ehitada iPhone'i ja iPad'i rakendusi ning kuvada interaktiivset eelvaadet otse veebibrauseris ilma Xcode'i vajaduseta. Uuendus on kättesaadav ChatGPT Plus ja Business kasutajatele.",
+          "impact": "See muudab mobiilirakenduste arendamise kättesaadavamaks ja kiiremaks, vähendades tehnilisi barjääre uutele loojatele.",
+          "impactScore": 7,
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/openai-codex-cloud-iphone-apps-without-xcode",
+          "publishedAt": "2026-12-28T20:59:13.000Z"
+        },
+        {
+          "candidateId": "AI-EU-04",
+          "headline": "Reflection Beam mudel vajab nüüd poole vähem Nvidia graafikakaarte",
+          "summary": "Reflection AI teatas, et nende 501B Beam mudel suudab nüüd teenindada täielikku 1 miljoni märgiga konteksti neljal Nvidia B300 kaardil varasema kaheksa asemel. Seejuures säilib 99% jõudlusest.",
+          "impact": "Mudelite efektiivsuse kasv vähendab oluliselt tegevuskulusid ja riistvaralist sõltuvust, soodustades laiemat kasutuselevõttu.",
+          "impactScore": 8,
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/reflection-ai-beam-inference-four-b300-gpus",
+          "publishedAt": "2026-12-28T20:44:23.000Z"
+        }
+      ],
+      "north_america": [
+        {
+          "candidateId": "AI-NA-05",
+          "headline": "Trump lubab Hiina kiibipiirangute seadusel jõustuda ilma allkirjata",
+          "summary": "President Trump teatas, et ei allkirjasta uut ekspordikontrolli eelnõud, kuid laseb sellel seaduseks saada. Eelnõu piirab Hiina ligipääsu arenenud AI-kiipidele, mida Trump nimetas varem eksitavaks.",
+          "impact": "See kinnistab tehnoloogilist vastasseisu USA ja Hiina vahel, mõjutades globaalset AI-riistvara tarneahelat.",
+          "impactScore": 9,
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+          "publishedAt": "2026-12-28T15:13:10.000Z"
+        },
+        {
+          "candidateId": "AI-NA-12",
+          "headline": "Trump hoiatas et kiibipiirangud võivad viia kolmanda maailmasõjani",
+          "summary": "President hoiatas vabariiklasi, et uued ekspordipiirangud võivad muuta rünnaku Taiwanile vältimatuks. Tema sõnul võib selline samm eskaleeruda globaalseks konfliktiks.",
+          "impact": "Geopoliitilised riskid muutuvad AI-valdkonna arengus üha kriitilisemaks teguriks, mõjutades strateegilisi investeeringuid.",
+          "impactScore": 9,
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+          "publishedAt": "2026-12-27T22:15:00.000Z"
+        },
+        {
+          "candidateId": "AI-NA-13",
+          "headline": "Google lisab Geminile kaitsepiirded krüptograafia nõrgestamise vältimiseks",
+          "summary": "Google teatas uutest turvameetmetest, mis takistavad Gemini mudelil krüptograafiliste süsteemide ründamist või nõrgestamist. Otsus sündis pärast arutelusid AI ohutuse ja riskide üle.",
+          "impact": "See rõhutab tehnoloogiahiidude vastutust AI mudelite kuritarvitamise ennetamisel küberjulgeoleku valdkonnas.",
+          "impactScore": 7,
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "publishedAt": "2026-12-27T19:32:22.000Z"
+        }
+      ],
+      "asia": [
+        {
+          "candidateId": "AI-AS-19",
+          "headline": "AI-põhised küberrünnakud tabasid Hiina ettevõtete maksesüsteeme",
+          "summary": "Häkkerid kasutasid AI-tööriistu, et rünnata ettevõtete ja pankade vahelisi makselinke, põhjustades miljonite jüaanide suuruseid kahjusid. Vähemalt üks ettevõte kaotas rünnaku käigus märkimisväärse summa.",
+          "impact": "AI kasutamine küberkuritegevuses sunnib finantsasutusi kiirendatult arendama vastumeetmeid ja turvapiiranguid.",
+          "impactScore": 8,
+          "source": "SCMP Tech",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+          "publishedAt": "2026-12-27T10:39:55.000Z"
+        }
+      ]
+    },
+    "factors": {
+      "europe": [
+        {
+          "title": "AI Acti rakendamine",
+          "body": "Euroopa Liidu tehisintellekti seaduse järkjärguline jõustumine seab raamid eetilisele arendusele ja turvalisusele."
+        },
+        {
+          "title": "Suveräänse AI arendamine",
+          "body": "Euroopa riigid investeerivad üha enam kohalikesse mudelitesse ja andmekeskustesse, et vähendada sõltuvust USA tehnoloogiast."
+        },
+        {
+          "title": "Tööstuslik AI fookus",
+          "body": "AI rakendamine traditsioonilises tootmises ja energeetikas on Euroopa peamine strateegiline eelis."
+        }
+      ],
+      "north_america": [
+        {
+          "title": "Arvutusvõimsuse kättesaadavus",
+          "body": "Massiivsed investeeringud uue põlvkonna kiipidesse ja andmekeskustesse määravad mudelite võimekuse kasvu."
+        },
+        {
+          "title": "Riskikapitali kontsentratsioon",
+          "body": "Suur osa AI-valdkonna rahastusest koondub USA-sse, soodustades kiiremat innovatsiooni ja turu domineerimist."
+        },
+        {
+          "title": "Regulatiivne ebakindlus",
+          "body": "Erinevad nägemused föderaalsel tasandil AI ohutuse ja ekspordipiirangute osas loovad ettevõtetele keerulise tegevuskeskkonna."
+        }
+      ],
+      "asia": [
+        {
+          "title": "Riistvaraline iseseisvus",
+          "body": "Hiina ja teiste Aasia riikide püüdlused arendada oma kiipe ja tootmisseadmeid vastusena lääne piirangutele."
+        },
+        {
+          "title": "AI integreerimine tootmisesse",
+          "body": "Aasia riigid on esirinnas AI ja robootika kombineerimisel, et lahendada tööjõupuudust ja tõsta efektiivsust."
+        },
+        {
+          "title": "Küberkaitse innovatsioon",
+          "body": "Kasvavad AI-põhised küberohud sunnivad regiooni riike investeerima uutesse kaitsesüsteemidesse ja standarditesse."
+        }
+      ]
+    }
+  },
+  "general": {
+    "intro": "Aasta lõpp on toonud kaasa teravaid geopoliitilisi pingeid, eriti USA ja Kuuba vahelises suhtluses. Samal ajal püüavad Euroopa riigid säilitada stabiilsust ja läbipaistvust keset muutuvaid julgeolekuolusid ja Venemaa ettearvamatut käitumist.",
+    "news": {
+      "europe": [
+        {
+          "candidateId": "GEN-EU-08",
+          "headline": "Rahandusministeerium plaanib piirata ligipääsu ettevõtete omanike andmetele",
+          "summary": "Eesti rahandusministeeriumi plaani kohaselt ei saaks tulevikus enam lihtsalt vaadata ettevõtete emafirmasid ja aktsionäre. Muudatus on suunatud andmekaitse tugevdamisele.",
+          "impact": "See võib vähendada ärikeskkonna läbipaistvust ja muuta uurival ajakirjandusel ning järelevalveorganitel töö keerulisemaks.",
+          "impactScore": 7,
+          "source": "ERR Uudised",
+          "url": "https://www.err.ee/1610235563/rahandusministeerium-peidaks-nii-ettevotete-emafirmad-kui-ka-aktsionarid",
+          "publishedAt": "2026-12-29T07:50:01.000Z"
+        },
+        {
+          "candidateId": "GEN-EU-09",
+          "headline": "Kristi Raik: Putini selgitusi Soome piiri rikkumise kohta ei saa usaldada",
+          "summary": "Rahvusvahelise kaitseuuringute keskuse direktor Kristi Raik märkis, et Venemaa presidendi selgitused Soome õhuruumi sattunud raketi kohta ei ole usaldusväärsed. Tema sõnul on vajalik asümmeetriline vastus.",
+          "impact": "Juhtum rõhutab jätkuvat pinget NATO põhjatiival ja vajadust tugeva heidutuspoliitika järele.",
+          "impactScore": 9,
+          "source": "ERR Uudised",
+          "url": "https://www.err.ee/1610235526/raik-putini-sonu-pole-pohjust-usaldada",
+          "publishedAt": "2026-12-29T07:46:00.000Z"
+        },
+        {
+          "candidateId": "GEN-EU-12",
+          "headline": "Eesti valitsus andis aasta viimase korralise pressikonverentsi",
+          "summary": "Peaminister Kristen Michal ja teised ministrid võtsid kokku mööduva aasta ja esitasid plaanid 2027. aastaks. Fookuses olid energeetika, julgeolek ja digivaldkonna areng.",
+          "impact": "Valitsuse prioriteedid määravad riigi arengusuunad ja annavad kodanikele ülevaate tulevastest reformidest.",
+          "impactScore": 6,
+          "source": "ERR Uudised",
+          "url": "https://www.err.ee/1610235541/otse-kell-12-valitsuse-pressikonverentsil-michal-kallas-keldo-pakosta-herem",
+          "publishedAt": "2026-12-29T07:35:00.000Z"
+        }
+      ],
+      "north_america": [
+        {
+          "candidateId": "GEN-NA-05",
+          "headline": "Demokraadid nimetasid USA rünnakuid Kuubale hoolimatuks",
+          "summary": "President Trumpi otsus sooritada õhurünnakuid Kuuba vastu tekitas Washingtonis terava vastuseisu. Samal ajal kui vabariiklaste juhid operatsiooni toetasid, kritiseerisid demokraadid tõendite puudumist ohu kohta.",
+          "impact": "Sisemine poliitiline lõhestatus välispoliitika küsimustes võib nõrgestada USA positsiooni rahvusvahelisel areenil.",
+          "impactScore": 8,
+          "source": "CBS News US",
+          "url": "https://www.cbsnews.com/news/cuba-strikes-trump-havana-congress-reactions-war-powers/",
+          "publishedAt": "2026-12-29T03:40:00.000Z"
+        },
+        {
+          "candidateId": "GEN-NA-14",
+          "headline": "USA sooritas esimese otsese sõjalise rünnaku Kuuba valitsuse vastu",
+          "summary": "Operatsioon sihtis drooni- ja raketibaase, mida Trump nimetas otseseks ohuks USA julgeolekule. See on märkimisväärseim sõjaline vastasseis saareriigiga alates 1961. aastast.",
+          "impact": "Rünnak muudab põhjalikult regiooni julgeolekuolukorda ja võib kaasa tuua uusi diplomaatilisi konflikte.",
+          "impactScore": 10,
+          "source": "CBS News US",
+          "url": "https://www.cbsnews.com/video/us-strikes-cuba-trump-military-operation-cuban-reaction/",
+          "publishedAt": "2026-12-29T00:20:37.000Z"
+        }
+      ],
+      "asia": [
+        {
+          "candidateId": "GEN-AS-08",
+          "headline": "Bangladesh süüdistab Indiat katses aidata kukutatud liidril naasta",
+          "summary": "Bangladesh väljendas sügavat muret seoses India väidetava rolliga Sheikh Hasina katses ületada piiri. Hasina on Bangladeshis süüdi mõistetud inimsusevastastes kuritegudes.",
+          "impact": "Süüdistused pingestavad kahe naaberriigi vahelisi suhteid ja võivad mõjutada piirkondlikku stabiilsust Lõuna-Aasias.",
+          "impactScore": 7,
+          "source": "France 24 Asia",
+          "url": "https://www.france24.com/en/asia-pacific/20261229-bangladesh-accuses-indian-authorities-of-role-in-ousted-leader-hasina-s-return-bid",
+          "publishedAt": "2026-12-29T06:00:03.000Z"
+        }
+      ]
+    },
+    "trends": {
+      "europe": [
+        {
+          "title": "Kaitsevõimekuse tugevdamine",
+          "body": "Euroopa riigid jätkavad kaitsekulutuste tõstmist ja sõjalise koostöö süvendamist vastusena Venemaa agressiivsele käitumisele."
+        },
+        {
+          "title": "Rohepöörde jätkusuutlikkus",
+          "body": "Fookus nihkub kliimaeesmärkide saavutamiselt majandusliku konkurentsivõime säilitamisele ja energiaturu stabiilsusele."
+        },
+        {
+          "title": "Poliitiline killustatus",
+          "body": "Traditsiooniliste parteide positsioonide nõrgenemine ja uute liikumiste esiletõus muudab valitsemise ja reformide läbiviimise keerulisemaks."
+        }
+      ],
+      "north_america": [
+        {
+          "title": "Protektsionismi süvenemine",
+          "body": "USA jätkab kaubandusbarjääride seadmist ja kodumaise tootmise eelistamist, mis mõjutab globaalseid tarneahelaid."
+        },
+        {
+          "title": "Institutsionaalne vastasseis",
+          "body": "Täitevvõimu ja sõltumatute institutsioonide vahelised konfliktid võivad panna proovile USA demokraatliku süsteemi stabiilsuse."
+        },
+        {
+          "title": "Tehnoloogiline hegemoonia",
+          "body": "Võitlus tehisintellekti ja pooljuhtide valdkonna liidripositsiooni pärast jääb USA välispoliitika keskseks teljeks."
+        }
+      ],
+      "asia": [
+        {
+          "title": "Tarneahelate ümberpaiknemine",
+          "body": "Kagu-Aasia riigid muutuvad üha olulisemaks alternatiiviks Hiinale, meelitades ligi lääne investeeringuid ja tootmist."
+        },
+        {
+          "title": "Hiina majanduse kohanemine",
+          "body": "Hiina püüab leida uut kasvumudelit, mis tugineks sisetarbimisele ja kõrgtehnoloogiale, vähendades sõltuvust kinnisvarast."
+        },
+        {
+          "title": "Regionaalne julgeolekukoostöö",
+          "body": "Jaapani, Lõuna-Korea ja teiste riikide tihenev koostöö julgeoleku valdkonnas vastukaaluks Hiina kasvavale mõjule."
+        }
+      ]
+    }
+  },
+  "extraordinary": {
+    "intro": "Teadusmaailm lõpetab aasta suursuguselt, pakkudes uusi teadmisi nii universumi sügavustest kui ka meie endi ajaloost. Need avastused tuletavad meelde inimkonna püüdlust mõista tundmatut ja lahendada sajanditevanuseid mõistatusi.",
+    "news": {
+      "europe": [
+        {
+          "candidateId": "EXT-EU-02",
+          "headline": "Quadrantiidide meteoorivool avab säravalt 2027. aasta",
+          "summary": "Jaanuari alguses kulmineeruv meteoorivool tõotab pakkuda vaatemängulist vaatepilti kuni saja meteooriga tunnis. Parim aeg vaatlemiseks on 3. ja 4. jaanuari vahelisel ööl.",
+          "impact": "Loodusnähtus pakub huvi nii astronoomidele kui ka harrastajatele, edendades teadushuvi ühiskonnas.",
+          "impactScore": 7,
+          "source": "BBC Science & Environment",
+          "url": "https://www.bbc.co.uk/news/videos/c6qxx005l8xlo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-29T07:06:39.000Z"
+        },
+        {
+          "candidateId": "EXT-EU-06",
+          "headline": "Teadlased: kaalulangusravimid võivad aeglustada vananemisprotsessi",
+          "summary": "Loomkatsed näitavad, et GLP-1 ravimid võivad pikendada eluiga sõltumata nende mõjust kehakaalule. See avastus võib revolutsioneerida arusaama vananemisest ja sellega seotud haigustest.",
+          "impact": "Uuringud avavad uusi suundi meditsiinis, mis võivad tulevikus oluliselt parandada inimeste elukvaliteeti ja pikaealisust.",
+          "impactScore": 8,
+          "source": "The Guardian Science",
+          "url": "https://www.theguardian.com/science/2026/dec/28/weight-loss-drugs-could-slow-ageing-process-say-scientists",
+          "publishedAt": "2026-12-28T11:00:18.000Z"
+        },
+        {
+          "candidateId": "EXT-EU-08",
+          "headline": "Sada uut gravitatsioonilainet paljastasid mustade aukude mineviku",
+          "summary": "Rahvusvaheline töörühm tuvastas sada uut võimalikku gravitatsioonilainet, mis tekkisid mustade aukude kokkupõrgetel. See suurendab teadaolevate sündmuste arvu peaaegu viiesajani.",
+          "impact": "Need andmed aitavad teadlastel paremini mõista universumi evolutsiooni ja aegruumi olemust.",
+          "impactScore": 9,
+          "source": "ERR Novaator",
+          "url": "https://novaator.err.ee/1610234896/sada-uut-kosmilist-kaja-paljastasid-mustade-aukude-kirju-mineviku",
+          "publishedAt": "2026-12-28T08:15:00.000Z"
+        }
+      ],
+      "north_america": [
+        {
+          "candidateId": "EXT-NA-01",
+          "headline": "Uraani rõngad ja kuud jäädvustati uuel detailsel fotol",
+          "summary": "NASA avaldas pildi Uraanist, kus on selgelt näha planeedi rõngad ja arvukad kuud. Foto pakub uut teaduslikku materjali selle kauge jäähiiglase uurimiseks.",
+          "impact": "Kosmoseuuringute edusammud inspireerivad uusi põlvkondi ja laiendavad meie teadmisi päikesesüsteemi äärealadest.",
+          "impactScore": 8,
+          "source": "NASA Breaking News",
+          "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+          "publishedAt": "2026-12-29T05:05:00.000Z"
+        },
+        {
+          "candidateId": "EXT-NA-10",
+          "headline": "AI abil leiti 1593. aasta kohtudokument William Shakespearei kohta",
+          "summary": "Ajaloolane avastas AI-tööriistade abil dokumendi, mis paljastab Shakespeare'i võlaprobleemid katku ajal. See leid oli arhiivides peidus olnud sajandeid.",
+          "impact": "Tehnoloogia ja humanitaarteaduste koostöö võimaldab avastada uusi kilde kultuuriloost, mis muidu jääksid märkamata.",
+          "impactScore": 7,
+          "source": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/a-historian-unearthed-a-1593-lawsuit-against-william-shakespeare-who-had-been-in-debt-during-a-bubonic-plague-outbreak-180990107/",
+          "publishedAt": "2026-12-28T13:00:00.000Z"
+        }
+      ],
+      "asia": [
+        {
+          "candidateId": "EXT-AS-12",
+          "headline": "Hong Kongi vana metallitööstuse tooted muutusid nostalgia-hitiks",
+          "summary": "Ting Tai ettevõtte tehase tühjendusmüük muutus sotsiaalmeedias viiruslikuks, tuues kokku nostalgiahuvilised. Inimesed tormasid ostma klassikalisi alumiiniumist köögiriistu.",
+          "impact": "See näitab, kuidas traditsiooniline disain ja kohalik pärand suudavad digiajastul uuesti väärtust leida.",
+          "impactScore": 6,
+          "source": "SCMP Lifestyle",
+          "url": "https://www.scmp.com/lifestyle/article/3379251/how-factory-clear-out-turned-hong-kongs-ting-tai-metalware-viral-nostalgia-hit",
+          "publishedAt": "2026-12-29T04:15:06.000Z"
+        }
+      ]
+    }
+  }
+}
